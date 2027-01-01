@@ -1,0 +1,16 @@
+name: Idea or new game
+description: Suggest something fun
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+      description: For a new game, say what the phones show, what the TV shows, and how someone wins.
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options: ["Yes", "With some help", "No, just an idea"]

@@ -1,26 +1,16 @@
 LOCOMO GAMES: LOCAL COUCH MOBILE GAMES
-Sudoku, math, word scramble, memory tiles, color clash, number hunt,
-odd one out and next number.
 
-You need one laptop (Mac or Windows) on the same Wi-Fi as the phones.
-Nothing needs installing.
+You need one laptop (Mac or Windows) with Node.js from https://nodejs.org,
+on the same Wi-Fi as the phones.
 
-MAC      Double-click "Start party.command".
-         If the Mac blocks it: open Terminal, type  perl  then a space,
-         drag server.pl into the window and press Enter.
-WINDOWS  Double-click start-windows.bat. If the firewall asks, allow it
-         on private networks.
+MAC       Double-click "Start party.command".
+WINDOWS   Double-click start-windows.bat. If the firewall asks, allow it
+          on private networks.
+OR        Open a terminal in this folder and type:  npm start
 
 The TV page opens at http://localhost:8040. Everyone scans the QR code,
-types a name and taps Join. Pick a game and a difficulty, then press Start.
+types a name and taps Join. Add bots or turn on teams if you like, then
+pick a game.
 
-SCORING
-Everyone gets the same questions. Each round gives 10, 8, 6, 5, 4, 3
-and 2 points, then 1 for everyone else who got something right.
-Sudoku: each mistake adds 10 seconds to your time.
-Other games: a wrong answer locks you out for 2 seconds.
-Math, scramble and next number: you can skip after 15 seconds, which
-adds 30 seconds to your time.
-
-Keep the Terminal or black window open, and stop the laptop from sleeping.
-Points are kept if the TV page is refreshed.
+Keep the black window open, and stop the laptop from sleeping.
+README.md has the rules and scoring.

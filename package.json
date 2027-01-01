@@ -1,0 +1,32 @@
+{
+  "name": "locomo-games",
+  "version": "1.0.0",
+  "description": "Local Couch Mobile games: eight brain games for your TV, with phones as controllers.",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:e2e": "playwright test",
+    "screenshots": "SCREENSHOTS=1 playwright test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "vendor": "node scripts/vendor.js",
+    "check": "npm run lint && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sreeragsreenath/LoCoMo-Games.git"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@fontsource-variable/outfit": "6.0.1",
+    "@fontsource/bowlby-one": "6.0.0",
+    "@playwright/test": "1.66.1",
+    "qrcode-generator": "2.0.4"
+  }
+}

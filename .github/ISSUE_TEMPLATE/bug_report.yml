@@ -1,0 +1,28 @@
+name: Bug report
+description: Something went wrong on the couch
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Screenshots are welcome, but hide anyone's selfie.
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Which game and level?
+      placeholder: Word scramble, Hard
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop and browser
+      placeholder: macOS, Chrome
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and browser
+      placeholder: iPhone, Safari
