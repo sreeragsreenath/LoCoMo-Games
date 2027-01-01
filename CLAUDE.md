@@ -59,4 +59,4 @@ For development, run `npm ci` first.
 
 ## Release
 
-Update `CHANGELOG.md` and the version in `package.json`, push to `main`, then push a matching `v*` tag. GitHub Actions tests it and publishes the release.
+Update `CHANGELOG.md` and the version in `package.json`, merge that to `main` with a pull request, then push a matching `v*` tag from `main`. GitHub Actions tests it and publishes the release.
