@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- A leaderboard screen with a podium and congratulations, from the home page or after any race
+- Music throughout, with separate buttons to mute the music and the sound effects
+- README instructions for showing the game full screen on a TV
+
 ## 1.0.0 - 2027-01-01
 
 The first release.

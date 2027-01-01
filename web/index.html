@@ -14,7 +14,10 @@
         <div id="lg"><img src="mascot.svg" alt=""><img src="wordmark.svg" alt="LoCoMo"><b>GAMES</b></div>
         <h1 id="tt" hidden></h1>
         <div class="row">
-          <button type="button" id="su">🎲 Surprise us</button><button type="button" class="q" id="mu"></button
+          <button type="button" id="su">🎲 Surprise us</button
+          ><button type="button" id="bd" data-do="podium">🏆 Leaderboard</button
+          ><button type="button" class="q" data-snd="music"></button
+          ><button type="button" class="q" data-snd="fx"></button
           ><button type="button" class="q" id="fs">Full screen</button>
         </div>
       </div>
@@ -69,11 +72,24 @@
       <p id="cp"></p>
       <div class="d" id="cn"></div>
     </div>
+    <div id="pod" role="dialog" aria-modal="true" aria-labelledby="ph" hidden>
+      <h2 id="ph"></h2>
+      <p id="pt"></p>
+      <div id="ps"></div>
+      <div id="pl"></div>
+      <div class="row">
+        <button type="button" id="pc" data-do="close">Back to the party</button
+        ><button type="button" class="q" data-snd="music"></button
+        ><button type="button" class="q" data-snd="fx"></button>
+      </div>
+    </div>
+    <div id="ah" hidden>🎵 Click anywhere to start the music</div>
     <div id="msg" hidden></div>
     <div id="rx" aria-hidden="true"></div>
     <canvas id="fx"></canvas>
     <script src="qrcode.js"></script>
     <script src="logic.js"></script>
+    <script src="music.js"></script>
     <script src="tv.js"></script>
   </body>
 </html>

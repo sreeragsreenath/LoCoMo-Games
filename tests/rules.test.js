@@ -103,3 +103,18 @@ test('teams are even, with people spread before bots, and scored on their averag
     [80, 0],
   );
 });
+
+test('every tune has complete bars and only notes that speakers can play', () => {
+  const { MOODS, musicStep } = require('../web/music.js');
+  for (const [mood, m] of Object.entries(MOODS)) {
+    for (const line of [m.kick, m.snare, m.hat, m.bass, ...m.lead]) assert.equal(line.length, 16, mood);
+    const heard = new Set();
+    for (let i = 0; i < 16 * 12; i++)
+      for (const [kind, note, len] of musicStep(mood, i)) {
+        heard.add(kind);
+        assert.ok(len > 0);
+        if (!['kick', 'snare', 'hat'].includes(kind)) assert.ok(note >= 28 && note <= 100, `${mood} ${kind} ${note}`);
+      }
+    assert.equal(heard.size, 6, mood);
+  }
+});

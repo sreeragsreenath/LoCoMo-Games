@@ -48,5 +48,8 @@ test('screenshots', async ({ browser }) => {
   await priya.getByRole('button', { name: 'Throw 👏' }).click();
   await tv.waitForTimeout(1300);
   await shot(tv, 'tv-results');
+  await tv.getByRole('button', { name: 'Leaderboard' }).click();
+  await tv.waitForTimeout(1300);
+  await shot(tv, 'tv-podium');
   await close();
 });

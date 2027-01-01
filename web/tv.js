@@ -6,6 +6,7 @@ let S = {
   r: null,
   set: { sudoku: 'quick', len: 20 },
   mute: false,
+  music: true,
   teams: false,
   tn: ['Team Blue', 'Team Red'],
   ts: [0, 0],
@@ -41,7 +42,7 @@ const LV = (r) => GAMES[r.g].levels[r.lv],
 /* ---- sound ---- */
 let ac;
 const beep = (f, t = 0.12, d = 0, ty = 'triangle', v = 0.16) => {
-  if (S.mute || !ac) return;
+  if (S.mute || ac?.state !== 'running') return;
   const o = ac.createOscillator(),
     g = ac.createGain(),
     s = ac.currentTime + d;
@@ -53,10 +54,31 @@ const beep = (f, t = 0.12, d = 0, ty = 'triangle', v = 0.16) => {
   o.start(s);
   o.stop(s + t);
 };
-addEventListener('pointerdown', () => {
+/* Browsers keep a page silent until someone clicks on it or presses a key. */
+let woke = false;
+const wake = () => {
+  woke = ac?.state !== 'running';
   ac = ac || new AudioContext();
-  ac.resume();
-});
+  if (woke) ac.resume();
+};
+addEventListener('pointerdown', wake);
+addEventListener('keydown', wake);
+/* Allowed straight away in some browsers, so try. */
+try {
+  ac = new AudioContext();
+} catch (_e) {}
+const mood = () => {
+  const r = S.r;
+  if (!live || !S.music) return null;
+  if (!$('pod').hidden || r?.end) return 'party';
+  if (!r) return 'lobby';
+  return r.limit - (Date.now() - r.start) < 30000 ? 'rush' : 'race';
+};
+function playMusic() {
+  const on = ac?.state === 'running';
+  $('ah').hidden = on || !live || !S.music;
+  if (on) Music.tick(ac, mood());
+}
 const tune = (a) => a.forEach((f, i) => beep(f, 0.3, i * 0.12));
 
 /* ---- confetti ---- */
@@ -433,6 +455,58 @@ function home() {
   view();
 }
 
+/* ---- the podium: who is winning the whole party ---- */
+function podium() {
+  const a = Object.values(S.pl).sort((x, y) => y.pts - x.pts),
+    place = (p) => a.findIndex((x) => x.pts === p.pts) + 1,
+    top = a.filter((p) => p.pts).slice(0, 3),
+    won = a.filter((p) => p.pts && p.pts === a[0].pts),
+    face = (p) => `<img class="av" alt="" src="${p.av || FACE}">`,
+    wins = (p) => (p.wins ? `<small>${p.wins} win${p.wins > 1 ? 's' : ''}</small>` : ''),
+    names = new Intl.ListFormat('en').format(won.map((p) => p.n));
+  $('ph').textContent = !won.length
+    ? 'The podium is empty!'
+    : won.length > 3
+      ? `Congrats! A ${won.length}-way tie!`
+      : `Congrats, ${names}!`;
+  const [x, y] = S.ts;
+  $('pt').textContent = !won.length
+    ? 'Play a game and claim the top step.'
+    : S.teams && x + y
+      ? x === y
+        ? `The teams are tied at ${x}.`
+        : `${S.tn[+(y > x)]} leads, ${Math.max(x, y)} to ${Math.min(x, y)}.`
+      : won.length > 1
+        ? 'Too close to call. One more game?'
+        : 'Ruler of the couch, keeper of the remote.';
+  $('ps').innerHTML = [1, 0, 2]
+    .filter((i) => top[i])
+    .map(
+      (i) =>
+        `<div class="s${i}">${i ? '' : '<span class="crown">👑</span>'}${face(top[i])}<b>${esc(top[i].n)}</b><div class="d">${place(top[i])}<span>${top[i].pts} points</span>${wins(top[i])}</div></div>`,
+    )
+    .join('');
+  $('pl').innerHTML = a
+    .filter((p) => !top.includes(p))
+    .map((p) => `<span>${place(p)}. ${face(p)}${esc(p.n)} <b>${p.pts}</b></span>`)
+    .join('');
+  $('pod').hidden = false;
+  document.querySelector('main').inert = true;
+  $('pc').focus();
+  if (won.length) {
+    party(260);
+    tune([523, 659, 784, 1047, 784, 1047]);
+  }
+}
+function closePodium() {
+  $('pod').hidden = true;
+  document.querySelector('main').inert = false;
+  document.querySelector('[data-do="podium"]')?.focus();
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('pod').hidden) closePodium();
+});
+
 /* ---- drawing ---- */
 const chips = (k, o) =>
     `<div class="ch" role="group">${Object.entries(o)
@@ -461,7 +535,7 @@ function drawGames() {
   $('tt').textContent = g ? g.name : '';
   $('tt').hidden = !g;
   $('lg').hidden = !!g;
-  $('su').hidden = false;
+  $('su').hidden = $('bd').hidden = false;
   if (g)
     $('pk').innerHTML =
       `${art(pick)}<div class="in"><ul>${g.rules.map((x) => `<li>${x}</li>`).join('')}</ul><h2>Difficulty</h2>${chips(pick, names(g.levels))}<p class="sb">${g.levels[S.set[pick]].sub}</p>${pick === 'math' ? chips('len', { 10: '10 sums', 20: '20 sums', 30: '30 sums' }) : ''}<div class="row"><button class="st" data-go="${pick}">Start</button><button class="q" data-pick="">All games</button></div></div>`;
@@ -516,7 +590,7 @@ function view() {
   }
   $('tt').textContent = title(r);
   $('tt').hidden = false;
-  $('lg').hidden = $('su').hidden = true;
+  $('lg').hidden = $('su').hidden = $('bd').hidden = true;
   $('race').className = r.g === 'sudoku' ? '' : 'solo';
   $('lt').textContent = r.end ? 'Final result' : 'Live leaderboard';
   if (r.end) {
@@ -535,7 +609,7 @@ function view() {
     $('side').innerHTML =
       `<div class="d" id="ck"></div><p id="cs"></p>${r.g === 'sudoku' ? gridHtml(r) : `<p>${r.total} ${GAMES[r.g].unit} to finish</p>`}`;
   $('ctl').innerHTML = r.end
-    ? '<button data-do="again">Play again</button><button class="q" data-do="home">All games and levels</button>' +
+    ? '<button data-do="again">Play again</button><button class="q" data-do="home">All games and levels</button><button class="q" data-do="podium">🏆 Leaderboard</button>' +
       (r.aw || []).map(([e, t, x]) => `<span class="aw">${e} <b>${t}:</b> ${esc(x)}</span>`).join('')
     : '<button data-do="end">End round now</button><button class="q" data-do="home">Cancel round</button>';
   $('ch').textContent = title(r);
@@ -705,6 +779,8 @@ document.onclick = (e) => {
     if (n) n.focus();
   } else if (d.go) start(d.go, S.set[d.go], S.set.len);
   else if (d.do === 'end') finish();
+  else if (d.do === 'podium') podium();
+  else if (d.do === 'close') closePodium();
   else if (d.do === 'home') home();
   else if (d.do === 'again') start(S.r.g, S.r.lv, S.r.total);
   else if (d.bot) addBot(d.bot);
@@ -741,15 +817,25 @@ document.onclick = (e) => {
       drawTot();
     }
   } else if (b.id === 'su') lucky();
-  else if (b.id === 'mu') {
-    S.mute = !S.mute;
+  else if (d.snd) {
+    const on = d.snd === 'music' ? S.music : !S.mute;
+    // The very first click only starts the sound that the browser was holding back.
+    if (on && woke) return;
+    if (d.snd === 'music') S.music = !on;
+    else S.mute = on;
     save();
     mute();
   } else if (b.id === 'fs') {
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   }
 };
-const mute = () => ($('mu').textContent = S.mute ? 'Sound: off' : 'Sound: on');
+/* Music and sound effects each have their own button. */
+function mute() {
+  for (const b of document.querySelectorAll('[data-snd]'))
+    b.textContent =
+      b.dataset.snd === 'music' ? `🎵 Music: ${S.music ? 'on' : 'off'}` : `🔊 Sounds: ${S.mute ? 'off' : 'on'}`;
+  playMusic();
+}
 function addr() {
   fetch('ip')
     .then((r) => r.text())
@@ -786,3 +872,4 @@ setInterval(() => {
 setInterval(() => {
   if (live) save();
 }, 1000);
+setInterval(playMusic, 80);

@@ -98,3 +98,78 @@ test('phones can throw emoji, and names are never run as code', async ({ browser
   expect(errors).toEqual([]);
   await close();
 });
+
+test('leaderboard: congratulates the winner, and can be closed', async ({ browser }) => {
+  const { tv, join, errors, close } = await party(browser);
+  await tv.getByRole('button', { name: 'Leaderboard' }).click();
+  await expect(tv.getByText('The podium is empty!')).toBeVisible();
+  await tv.keyboard.press('Escape');
+  await expect(tv.locator('#pod')).toBeHidden();
+
+  for (const name of ['Ana', '<b>Leo</b>', 'Priya', 'Omar']) await join(name);
+  const points = (list) => tv.evaluate((l) => Object.values(S.pl).forEach((p, i) => (p.pts = l[i])), list);
+  await points([10, 30, 20, 5]);
+  await tv.getByRole('button', { name: 'Leaderboard' }).click();
+  await expect(tv.locator('#ph')).toHaveText('Congrats, <b>Leo</b>!');
+  await expect(tv.locator('#ps .s0')).toContainText('30 points');
+  await expect(tv.locator('#pl')).toHaveText(/4\.\s*Omar 5/);
+  expect(await tv.evaluate(() => $('pod').scrollHeight <= innerHeight)).toBe(true);
+  await tv.getByRole('button', { name: 'Back to the party' }).click();
+
+  await points([30, 30, 20, 5]);
+  await tv.getByRole('button', { name: 'Leaderboard' }).click();
+  await expect(tv.locator('#ph')).toHaveText('Congrats, Ana and <b>Leo</b>!');
+  expect(errors).toEqual([]);
+  await close();
+});
+
+test('music: starts on the first click, follows the game, and has its own mute button', async ({ browser }) => {
+  const { tv, errors, close } = await party(browser);
+  // Listens to the music for a moment and returns how loud it got.
+  const loudness = () =>
+    tv.evaluate(async () => {
+      if (!Music.bus) return 0;
+      const a = ac.createAnalyser();
+      const d = new Float32Array(a.fftSize);
+      Music.bus.connect(a);
+      await new Promise((r) => setTimeout(r, 400));
+      let max = 0;
+      for (let i = 0; i < 40; i++) {
+        a.getFloatTimeDomainData(d);
+        max = Math.max(max, ...d.map(Math.abs));
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      Music.bus.disconnect(a);
+      return max;
+    });
+  const music = tv.getByRole('button', { name: /Music:/ });
+  const sound = tv.getByRole('button', { name: /Sounds:/ });
+  await music.click(); // the first click starts the music instead of turning it off
+  await expect(music).toHaveText('🎵 Music: on');
+  await expect(tv.locator('#ah')).toBeHidden();
+  expect(await loudness()).toBeGreaterThan(0.01);
+  // Each button leaves the other alone.
+  await sound.click();
+  await expect(sound).toHaveText('🔊 Sounds: off');
+  await expect(music).toHaveText('🎵 Music: on');
+  expect(await loudness()).toBeGreaterThan(0.01);
+  await music.click();
+  await sound.click();
+  await expect(music).toHaveText('🎵 Music: off');
+  await expect(sound).toHaveText('🔊 Sounds: on');
+  expect(await loudness()).toBeLessThan(0.001);
+  await music.click();
+
+  expect(await tv.evaluate(() => mood())).toBe('lobby');
+  await tv.locator('[data-bot=beast]').click();
+  await start(tv, 'hunt', 'easy');
+  expect(await tv.evaluate(() => mood())).toBe('race');
+  await tv.evaluate(() => (S.r.start = Date.now() - S.r.limit + 20_000));
+  expect(await tv.evaluate(() => mood())).toBe('rush');
+  await tv.evaluate(() => finish());
+  expect(await tv.evaluate(() => mood())).toBe('party');
+  await tv.reload();
+  await expect(music).toHaveText('🎵 Music: on');
+  expect(errors).toEqual([]);
+  await close();
+});
