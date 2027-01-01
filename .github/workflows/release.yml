@@ -17,8 +17,8 @@ jobs:
       - name: Check the tag matches package.json
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
       - name: Zip what players need
-        run: git archive --prefix=LoCoMo-Games/ -o LoCoMo-Games.zip HEAD server.js package.json web licenses LICENSE README.md READ-ME-FIRST.txt "Start party.command" start-windows.bat docs
+        run: git archive --prefix=LoCoMoGames/ -o LoCoMoGames.zip HEAD server.js package.json web licenses LICENSE README.md READ-ME-FIRST.txt "Start party.command" start-windows.bat docs
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" LoCoMo-Games.zip --title "LoCoMo Games $GITHUB_REF_NAME" --notes "$(awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md)"
+        run: gh release create "$GITHUB_REF_NAME" LoCoMoGames.zip --title "LoCoMo Games $GITHUB_REF_NAME" --notes "$(awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md)"
