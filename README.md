@@ -3,9 +3,9 @@
 <p align="center"><b>Local. Couch. Mobile.</b><br>Eight brain games for your TV. Your phones are the controllers. Your couch is judging you.</p>
 
 <p align="center">
-<a href="https://github.com/sreeragsreenath/LoCoMo-Games/actions/workflows/ci.yml"><img src="https://github.com/sreeragsreenath/LoCoMo-Games/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-<a href="https://github.com/sreeragsreenath/LoCoMo-Games/releases/latest"><img src="https://img.shields.io/github/v/release/sreeragsreenath/LoCoMo-Games" alt="Latest release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/sreeragsreenath/LoCoMo-Games" alt="MIT license"></a>
+<a href="https://github.com/sreeragsreenath/LoCoMoGames/actions/workflows/ci.yml"><img src="https://github.com/sreeragsreenath/LoCoMoGames/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+<a href="https://github.com/sreeragsreenath/LoCoMoGames/releases/latest"><img src="https://img.shields.io/github/v/release/sreeragsreenath/LoCoMoGames" alt="Latest release"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/sreeragsreenath/LoCoMoGames" alt="MIT license"></a>
 </p>
 
 ![The games screen on a TV, with people and bots on the leaderboard](docs/tv-games.jpg)
@@ -14,7 +14,7 @@
 
 You need one laptop and some phones on the same Wi-Fi. No app, no account, and no internet once it is set up. The laptop needs [Node.js](https://nodejs.org) 22 or later; the phones need nothing.
 
-1. Download `LoCoMo-Games.zip` from the [latest release](https://github.com/sreeragsreenath/LoCoMo-Games/releases/latest) and unzip it.
+1. Download `LoCoMoGames.zip` from the [latest release](https://github.com/sreeragsreenath/LoCoMoGames/releases/latest) and unzip it.
 2. Start it:
    - **Mac:** double-click `Start party.command`. If the Mac blocks it, use the line below.
    - **Windows:** double-click `start-windows.bat`. If the firewall asks, allow private networks.
