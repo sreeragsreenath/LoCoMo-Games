@@ -6,7 +6,7 @@ Brain games for a TV, with phones as controllers. A laptop shows the TV page, an
 
 1. Check that `node --version` is 22 or later. If not, ask the user to install it from https://nodejs.org, or to let you do it.
 2. Run `npm start` in the background. It opens the TV page and prints both addresses. Add `-- --no-open` to keep the browser closed. Playing needs no `npm install`.
-3. Tell the user both addresses, that the server stops when this session or window closes, and that the laptop must stay awake.
+3. Tell the user both addresses, that the server stops when this session or window closes, that the browser needs one click on the TV page before music can play, and that the laptop must stay awake.
 
 - Before starting, check whether it is already running on ports 8040 to 8050. Do not start a second copy during a game.
 - Keep only one TV page open per server. A second one takes phone messages away from the first.
@@ -35,6 +35,7 @@ For development, run `npm ci` first.
 - `server.js`: serves the pages and passes messages on. It knows nothing about the games.
 - `web/logic.js`: the rules, with no page code: questions, scoring, bots and teams. Works in the browser and in Node.js.
 - `web/tv.js`, `web/index.html`, `web/tv.css`: the TV page
+- `web/music.js`: the background music, generated in the browser with no sound files. `mood()` in `tv.js` picks the tune.
 - `web/phone.js`, `web/phone.html`, `web/phone.css`: the phone page
 - `tests/`: unit tests. `e2e/`: browser tests.
 - `web/qrcode.js` and the fonts are copies. Do not edit them.

@@ -21,6 +21,19 @@ You need one laptop and some phones on the same Wi-Fi. No app, no account, and n
    - **Any computer:** open a terminal in the folder and run `npm start`.
 3. Put the laptop on the TV. Everyone scans the QR code, picks a silly face and grabs a seat.
 
+## Put it on your TV
+
+1. Connect the laptop to the TV:
+   - **HDMI cable:** plug it in and pick that HDMI input with the TV remote. This is the most reliable way. Newer laptops may need a USB-C to HDMI adapter.
+   - **Mac, no cable:** open Control Center, choose **Screen Mirroring**, and pick an Apple TV or a TV that supports AirPlay.
+   - **Windows, no cable:** press **Windows + K** and pick the TV. It must support Miracast.
+   - **Chromecast or Google TV:** in Chrome, open the **⋮** menu, choose **Cast, save, and share**, then **Cast**, and pick the TV.
+2. Press **Full screen** on the TV page. Press **Esc** to leave.
+3. Click anywhere on the page once to start the music. Browsers stay silent until you do.
+4. If the sound comes from the laptop, choose the TV as the sound output: **System Settings > Sound** on a Mac, or the speaker icon in the taskbar on Windows.
+
+Keep the laptop plugged in and awake. Wireless screens can lag a little, but race times are measured on each phone, so it stays fair.
+
 ## The games
 
 |     | Game              | The idea                                      | Levels                          |
@@ -39,6 +52,8 @@ Can't decide? Press **🎲 Surprise us**.
 ## The fun bits
 
 - **Live leaderboard.** Faces race across the TV as people answer.
+- **Music all the way through.** It speeds up for the last half minute of a race. Music and sound effects have separate mute buttons.
+- **A podium for the champions.** Press **Leaderboard** for crowns, confetti and congratulations.
 - **Cheeky commentary.** Take the lead, go on a streak or slip up, and the TV will mention it.
 - **Bots.** Playing solo, or need to fill the couch? Add up to six from the TV. Pick Sleepy, Clever or Beast, and tap a bot's level to change it.
 - **Teams.** Turn them on to shuffle everyone into two sides, or stay free-for-all. Tap a player to switch sides, or a team's name to rename it.
@@ -48,6 +63,7 @@ Can't decide? Press **🎲 Surprise us**.
 ![Two shuffled teams of people and bots](docs/tv-teams.jpg)
 ![A race on the TV with the live leaderboard](docs/tv-race.jpg)
 ![Results with confetti, emoji and awards](docs/tv-results.jpg)
+![The podium, congratulating the leader](docs/tv-podium.jpg)
 
 <p align="center"><img src="docs/phone-join.jpg" alt="Joining on a phone" width="200"> <img src="docs/phone-lobby.jpg" alt="Throwing emoji from a phone" width="200"> <img src="docs/phone-scramble.jpg" alt="Word scramble on a phone" width="200"> <img src="docs/phone-sudoku.jpg" alt="Sudoku on a phone" width="200"></p>
 
